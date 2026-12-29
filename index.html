@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A 60-second browser typing-speed game built with vanilla JavaScript and Bootstrap.">
+  <title>Typing Speed Game — Jordin Woo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="scripts/styles.css">
+  <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <main class="container game-card">
+    <!-- Welcome section: collect a username before the game starts -->
+    <section id="welcome" aria-labelledby="welcomeHeading">
+      <h1 id="welcomeHeading">Welcome to Jordin's Typing Game!</h1>
+      <p>Enter a username, then click "Start Game" to begin.</p>
+      <form id="welcomeForm" novalidate>
+        <label class="form-label" for="username">Username</label>
+        <input class="form-control" type="text" id="username" name="username"
+               autocomplete="nickname" maxlength="20" required
+               aria-describedby="name-field-feedback">
+        <div id="name-field-feedback" class="feedback" role="alert"></div>
+        <button class="btn btn-light mt-3" type="submit">Start Game</button>
+      </form>
+    </section>
+
+    <!-- Game section: hidden until a valid username is submitted -->
+    <section id="game" class="typing" aria-labelledby="gameHeading" hidden>
+      <h1 id="gameHeading">Jordin's Typing Game</h1>
+      <p id="greeting" class="greeting"></p>
+
+      <button id="loadText" class="btn btn-light" type="button">Load Text</button>
+
+      <p class="words" id="words" aria-label="Text to type"></p>
+
+      <label class="visually-hidden" for="wordInput">Type the text above here</label>
+      <textarea class="word-input" id="wordInput" rows="4"
+                placeholder="Load text, then start typing here…"
+                autocomplete="off" autocapitalize="off" spellcheck="false" disabled></textarea>
+
+      <ul class="details">
+        <li class="time"><span class="detail-label">Time:</span> <span id="timeSpan">60s</span></li>
+        <li class="wpm"><span class="detail-label">WPM:</span> <span id="wpmSpan">0</span></li>
+        <li class="mistake"><span class="detail-label">Mistakes:</span> <span id="mistakeSpan">0</span></li>
+      </ul>
+
+      <p id="instructions"><strong>The timer starts on your first keystroke. When time runs out, save your score and check the leaderboard.</strong></p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div class="controls">
+        <button id="restart" class="btn btn-light" type="button">Restart</button>
+        <button id="saveScore" class="btn btn-light" type="button" disabled>Save Score</button>
+        <button id="leaderboardButton" class="btn leaderboard-button" type="button"
+                data-bs-toggle="modal" data-bs-target="#leaderboardModal"
+                aria-label="View leaderboard">
+          <span class="fa-stack fa-2x" aria-hidden="true">
+            <i class="fa-solid fa-circle fa-stack-2x"></i>
+            <i class="fa-solid fa-trophy fa-stack-1x fa-inverse"></i>
+          </span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Leaderboard modal: scores are stored locally in the browser -->
+  <div class="modal fade" id="leaderboardModal" tabindex="-1"
+       aria-labelledby="leaderboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="leaderboardModalLabel">Leaderboard</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="scores"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-danger" id="clearScores">Clear Scores</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="scripts/script.js"></script>
+</body>
+</html>

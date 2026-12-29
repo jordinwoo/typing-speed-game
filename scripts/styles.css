@@ -1,0 +1,196 @@
+/* Typing Speed Game styles — dark theme with a centred game card. */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #232526;
+  color: white;
+  padding: 1rem;
+}
+
+/* Main card holding both the welcome form and the game */
+.game-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  max-width: 56rem;
+  margin: auto;
+  padding: 2rem;
+  background-color: #4a4a4a;
+  border-radius: 1.5rem;
+}
+
+.game-card section {
+  width: 100%;
+}
+
+.greeting {
+  font-weight: bold;
+  margin: 1rem 0;
+}
+
+.feedback {
+  color: #ffb3b3;
+  font-weight: bold;
+  min-height: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+/* Passage text and per-character feedback */
+.words {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  margin: 1.5rem auto;
+  max-width: 44rem;
+  text-align: left;
+}
+
+.words span {
+  position: relative;
+}
+
+.correct {
+  color: #7ee787;
+}
+
+.incorrect {
+  color: #ff7b72;
+  text-decoration: underline;
+}
+
+/* Yellow underline marking the next character to type */
+.current::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: yellow;
+}
+
+/* Typing input */
+.word-input {
+  width: 100%;
+  max-width: 44rem;
+  height: 8rem;
+  margin: auto;
+  padding: 0.5rem 1rem;
+  resize: none;
+  background-color: transparent;
+  color: white;
+  border: 2px solid white;
+  border-radius: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.word-input::placeholder {
+  color: #cccccc;
+}
+
+.word-input:focus {
+  border-color: #ffd700;
+  outline: 3px solid rgba(255, 215, 0, 0.4);
+  outline-offset: 2px;
+}
+
+.word-input:disabled {
+  opacity: 0.6;
+}
+
+/* Time / WPM / mistakes row */
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 3rem;
+  list-style: none;
+  padding: 1.5rem 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.detail-label {
+  font-weight: bold;
+}
+
+.status {
+  min-height: 1.5rem;
+}
+
+/* Buttons */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.controls .btn,
+#loadText {
+  border: 2px solid #555555;
+  border-radius: 12px;
+  padding: 0.75rem 1.25rem;
+}
+
+.controls .btn:hover:not(:disabled),
+#loadText:hover {
+  background-color: #555555;
+  color: white;
+}
+
+/* Visible keyboard focus for every interactive element */
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ffd700;
+  outline-offset: 2px;
+}
+
+.leaderboard-button {
+  color: gold;
+  background: transparent;
+  border: none;
+}
+
+.leaderboard-button:hover {
+  color: #ffe766;
+  background: transparent;
+}
+
+/* Leaderboard modal */
+.modal-body {
+  color: black;
+  text-align: left;
+}
+
+.score-list {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.score-list li {
+  padding: 0.25rem 0;
+}
+
+/* Tighter padding on small screens */
+@media (max-width: 576px) {
+  .game-card {
+    padding: 1.25rem;
+  }
+
+  .words {
+    font-size: 1.1rem;
+  }
+}
